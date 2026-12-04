@@ -158,7 +158,7 @@ func (a *application) runUpdate() int {
 	cliNeedsUpdate := false
 	adminNeedsUpdate := false
 	webNeedsUpdate := false
-	if !checked.DowngradeAvailable {
+	if !checked.DowngradeAvailable || (force && !autoRun && !checkOnly) {
 		cliNeedsUpdate = wantCLISHA != "" && (force || localCLISHA == "" || localCLISHA != wantCLISHA)
 		if checkConsole {
 			if wantAdminSHA != "" {
